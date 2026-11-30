@@ -1,0 +1,157 @@
+import { Role, Permission, User, AuditLogItem } from '../types';
+
+export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
+  SuperAdmin: [
+    'users:view',
+    'users:create',
+    'users:edit',
+    'users:delete',
+    'roles:manage',
+    'analytics:view',
+    'audit:view',
+    'settings:view',
+    'settings:edit',
+    'products:view',
+    'products:manage',
+  ],
+  Manager: [
+    'users:view',
+    'users:create',
+    'users:edit',
+    'analytics:view',
+    'audit:view',
+    'settings:view',
+    'products:view',
+    'products:manage',
+  ],
+  Editor: [
+    'users:view',
+    'analytics:view',
+    'products:view',
+    'products:manage',
+  ],
+  Viewer: [
+    'users:view',
+    'analytics:view',
+    'products:view',
+  ],
+};
+
+export const ROLE_DESCRIPTIONS: Record<Role, { title: string; desc: string; badgeColor: string }> = {
+  SuperAdmin: {
+    title: 'Super Administrator',
+    desc: 'Full system access, can manage all users, security settings, roles, and audit trails.',
+    badgeColor: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800',
+  },
+  Manager: {
+    title: 'Operations Manager',
+    desc: 'Can manage daily users and products, review analytics, and view audit events.',
+    badgeColor: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800',
+  },
+  Editor: {
+    title: 'Content Editor',
+    desc: 'Can view and modify products and content, but cannot alter users or security configurations.',
+    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800',
+  },
+  Viewer: {
+    title: 'Read-Only Viewer',
+    desc: 'Restricted read access to dashboards, reports, and directory. Cannot perform write operations.',
+    badgeColor: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+  },
+};
+
+export const SAMPLE_USERS: User[] = [
+  {
+    id: 'usr-1',
+    name: 'Sarah Connor',
+    email: 'sarah.connor@acme.corp',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
+    role: 'SuperAdmin',
+    department: 'Executive Engineering',
+    status: 'active',
+    lastLogin: 'Just now',
+  },
+  {
+    id: 'usr-2',
+    name: 'Alex Rivera',
+    email: 'alex.rivera@acme.corp',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    role: 'Manager',
+    department: 'Product Operations',
+    status: 'active',
+    lastLogin: '2 hours ago',
+  },
+  {
+    id: 'usr-3',
+    name: 'Elena Rostova',
+    email: 'elena.rostova@acme.corp',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    role: 'Editor',
+    department: 'Marketing & Content',
+    status: 'active',
+    lastLogin: 'Yesterday',
+  },
+  {
+    id: 'usr-4',
+    name: 'David Kim',
+    email: 'david.kim@acme.corp',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+    role: 'Viewer',
+    department: 'Customer Success',
+    status: 'pending',
+    lastLogin: '3 days ago',
+  },
+  {
+    id: 'usr-5',
+    name: 'Marcus Vance',
+    email: 'marcus.vance@acme.corp',
+    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+    role: 'Editor',
+    department: 'Product Operations',
+    status: 'suspended',
+    lastLogin: '2 weeks ago',
+  },
+];
+
+export const INITIAL_AUDIT_LOGS: AuditLogItem[] = [
+  {
+    id: 'log-1',
+    actor: 'Sarah Connor',
+    actorEmail: 'sarah.connor@acme.corp',
+    action: 'Changed global API throttling threshold to 15,000 req/min',
+    resource: 'System Settings',
+    status: 'success',
+    ipAddress: '192.168.1.104',
+    timestamp: '10 minutes ago',
+  },
+  {
+    id: 'log-2',
+    actor: 'Alex Rivera',
+    actorEmail: 'alex.rivera@acme.corp',
+    action: 'Invited new user: david.kim@acme.corp (Role: Viewer)',
+    resource: 'User Management',
+    status: 'success',
+    ipAddress: '172.16.4.12',
+    timestamp: '1 hour ago',
+  },
+  {
+    id: 'log-3',
+    actor: 'System Security Service',
+    actorEmail: 'daemon@acme.corp',
+    action: 'Failed sign-in attempt detected from unrecognized subnet',
+    resource: 'Auth Service',
+    status: 'warning',
+    ipAddress: '45.134.22.9',
+    timestamp: '2 hours ago',
+  },
+  {
+    id: 'log-4',
+    actor: 'Sarah Connor',
+    actorEmail: 'sarah.connor@acme.corp',
+    action: 'Suspended user account: marcus.vance@acme.corp',
+    resource: 'Access Control',
+    status: 'danger',
+    ipAddress: '192.168.1.104',
+    timestamp: 'Yesterday at 16:42',
+  },
+];
